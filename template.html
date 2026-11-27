@@ -649,6 +649,16 @@
     const contextWarn = document.getElementById("contextWarn");
     const resetBtn = document.getElementById("resetBtn");
 
+    if (CLASS_META.expiresAt && Date.now() >= new Date(CLASS_META.expiresAt).getTime()) {
+      queryView.innerHTML = `
+        <div class="card-body" style="text-align:center; padding: 36px 24px;">
+          <h2 style="font-size:20px; margin-bottom:10px;">查詢時間已截止</h2>
+          <p style="font-size:14px; color:var(--ink-muted); line-height:1.7;">
+            本次段考成績線上查詢已結束。<br />如需查詢成績，請聯繫班級導師或任課教師。
+          </p>
+        </div>`;
+    }
+
     let failCount = 0;
     let lockUntil = 0;
     let lockTimer = null;

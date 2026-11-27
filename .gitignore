@@ -8,3 +8,4 @@ data/
 __pycache__/
 *.pyc
 .DS_Store
+clear_site.log

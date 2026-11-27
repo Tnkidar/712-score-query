@@ -177,6 +177,7 @@ def main() -> None:
     parser.add_argument("--class-code", default="712", help="班級代碼")
     parser.add_argument("--term", default="115學年度 第1學期 第2次段考", help="學期考次標籤")
     parser.add_argument("--exam-title", default="第二次段考 英文科", help="結果卡片考次標題")
+    parser.add_argument("--expires-at", default="", help="自動截止時間 (ISO 8601，例如 2026-12-05T00:00:00+08:00)")
     parser.add_argument(
         "--out",
         default=str(Path(__file__).resolve().parent / "index.html"),
@@ -194,6 +195,7 @@ def main() -> None:
         "examTitle": args.exam_title,
         "studentCount": count,
         "pbkdf2Iterations": PBKDF2_ITERATIONS,
+        "expiresAt": args.expires_at or None,
         "averages": {
             "english": round(sum(s["english"] for s in students) / count, 2),
             "listening": round(sum(s["listening"] for s in students) / count, 2),
