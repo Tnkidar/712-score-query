@@ -1,0 +1,10 @@
+# 原始個資檔案嚴禁上傳
+*.xlsx
+*.xls
+*.csv
+data/
+
+# Python / macOS 暫存檔
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>712班 英文科段考成績查詢</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-subtle: #faf9f6;
+      --ink: #182230;
+      --ink-muted: #5b6676;
+      --ink-light: #8792a2;
+      --border: #e4e1d8;
+      --border-strong: #cfc9bc;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff4ff;
+      --pass: #0f766e;
+      --pass-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 2px rgba(24, 34, 48, 0.04), 0 12px 32px -12px rgba(24, 34, 48, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 10% 0%, rgba(29, 78, 216, 0.06) 0px, transparent 50%),
+        radial-gradient(at 90% 100%, rgba(15, 118, 110, 0.05) 0px, transparent 50%);
+      color: var(--ink);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .term-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .term-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .brand-header h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .brand-header p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-body {
+      padding: 28px 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .label-hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink-light);
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .input-field:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .input-field::placeholder {
+      color: var(--ink-light);
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 50px;
+      margin-top: 6px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.18s ease, transform 0.12s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      height: 44px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: var(--ink-muted);
+    }
+
+    .alert {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecdd3;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+    }
+
+    /* Result View */
+    #resultView {
+      display: none;
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .student-banner {
+      padding: 22px 24px 20px;
+      background: var(--ink);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .student-meta-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .student-name {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .seat-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero-score-box {
+      padding: 24px 24px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .hero-score-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-score-value {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .hero-score-value.is-fail {
+      color: var(--danger);
+    }
+
+    .hero-score-value.is-excellent {
+      color: var(--pass);
+    }
+
+    .score-unit {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-tag.excellent {
+      background: var(--pass-soft);
+      color: var(--pass);
+    }
+
+    .status-tag.pass {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .status-tag.need-care {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .breakdown-section {
+      padding: 20px 24px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .sub-score-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .sub-score-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .weight-chip {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--border);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .sub-score-num {
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e7e5de;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .progress-fill.is-fail {
+      background: var(--danger);
+    }
+
+    .progress-fill.is-excellent {
+      background: var(--pass);
+    }
+
+    .sub-avg {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-light);
+    }
+
+    .formula-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px dashed var(--border-strong);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .formula-box strong {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .class-ref {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .class-ref span {
+      color: var(--ink-muted);
+    }
+
+    .class-ref strong {
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn-primary.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .breakdown-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-score-value {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="brand-header">
+      <div class="term-badge" id="termBadge">__TERM_LABEL__</div>
+      <h1>__CLASS_NAME__ 英文成績查詢</h1>
+      <p>請輸入學生座號與家長聯絡電話驗證身分</p>
+    </header>
+
+    <!-- Query Card -->
+    <section class="card" id="queryView">
+      <div class="card-body">
+        <form id="queryForm" novalidate autocomplete="off">
+          <div class="form-group">
+            <label for="seatInput">
+              學生座號
+              <span class="label-hint">1 – __MAX_SEAT__ 號</span>
+            </label>
+            <div class="input-wrap">
+              <input
+                id="seatInput"
+                name="seat"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                class="input-field"
+                placeholder="例如：5 或 05"
+                maxlength="3"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phoneInput">
+              家長聯絡電話
+              <span class="label-hint">免加或加「-」皆可</span>
+            </label>
+            <div class="input-wrap">
+              <input
+                id="phoneInput"
+                name="phone"
+                type="tel"
+                inputmode="tel"
+                class="input-field"
+                placeholder="例如：0912-345-678"
+                maxlength="16"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="submitText">查詢成績</span>
+          </button>
+
+          <div class="alert alert-error" id="errorAlert" role="alert"></div>
+          <div class="alert alert-warn" id="contextWarn" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Result Card -->
+    <section class="card" id="resultView" aria-live="polite">
+      <div class="student-banner">
+        <div>
+          <div class="student-meta-label">__CLASS_NAME__ · __EXAM_TITLE__</div>
+          <div class="student-name" id="resName">—</div>
+        </div>
+        <div class="seat-pill" id="resSeat">—</div>
+      </div>
+
+      <div class="hero-score-box">
+        <div>
+          <div class="hero-score-label">合併段考成績</div>
+          <div>
+            <span class="hero-score-value" id="resCombined">—</span>
+            <span class="score-unit">分</span>
+          </div>
+        </div>
+        <div class="status-tag" id="resStatusTag">—</div>
+      </div>
+
+      <div class="breakdown-section">
+        <div class="breakdown-grid">
+          <div class="sub-score-card">
+            <div class="sub-score-header">
+              <span>英語段考</span>
+              <span class="weight-chip">80%</span>
+            </div>
+            <div class="sub-score-num" id="resEnglish">—</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="barEnglish" style="width: 0%"></div>
+            </div>
+            <div class="sub-avg" id="avgEnglish">全班平均 —</div>
+          </div>
+
+          <div class="sub-score-card">
+            <div class="sub-score-header">
+              <span>英聽段考</span>
+              <span class="weight-chip">20%</span>
+            </div>
+            <div class="sub-score-num" id="resListening">—</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="barListening" style="width: 0%"></div>
+            </div>
+            <div class="sub-avg" id="avgListening">全班平均 —</div>
+          </div>
+        </div>
+
+        <div class="formula-box">
+          <div>計算方式：英語段考 × 80% + 英聽段考 × 20%</div>
+          <div id="resFormula">—</div>
+        </div>
+
+        <div class="class-ref">
+          <span>全班合併段考平均（共 __STUDENT_COUNT__ 人）</span>
+          <strong id="avgCombined">—</strong>
+        </div>
+
+        <button type="button" class="btn-secondary" id="resetBtn">
+          清除畫面並重新查詢
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      資料經由加密保護，僅供家長查詢該生個人成績。<br />
+      若電話號碼有異動或成績疑問，請聯繫班級導師或任課教師。
+    </footer>
+  </main>
+
+  <script>
+    const CLASS_META = __CLASS_META_JSON__;
+    const ENCRYPTED_RECORDS = __ENCRYPTED_RECORDS_JSON__;
+
+    const queryView = document.getElementById("queryView");
+    const resultView = document.getElementById("resultView");
+    const queryForm = document.getElementById("queryForm");
+    const seatInput = document.getElementById("seatInput");
+    const phoneInput = document.getElementById("phoneInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const submitText = document.getElementById("submitText");
+    const errorAlert = document.getElementById("errorAlert");
+    const contextWarn = document.getElementById("contextWarn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let failCount = 0;
+    let lockUntil = 0;
+    let lockTimer = null;
+
+    const hasWebCrypto = Boolean(window.crypto && window.crypto.subtle);
+    if (!hasWebCrypto && location.protocol === "file:") {
+      contextWarn.textContent =
+        "提醒：瀏覽器限制本機檔案 (file://) 使用加密模組。請透過 HTTPS 網站（如 GitHub Pages）或本機伺服器 (python3 server.py) 開啟。";
+      contextWarn.classList.add("show");
+    }
+
+    function normalizeSeat(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      if (!digits) return "";
+      return String(parseInt(digits, 10));
+    }
+
+    function normalizePhone(raw) {
+      return String(raw || "").replace(/\D/g, "");
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function showError(msg) {
+      errorAlert.textContent = msg;
+      errorAlert.classList.add("show");
+    }
+
+    function clearError() {
+      errorAlert.textContent = "";
+      errorAlert.classList.remove("show");
+    }
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading || Date.now() < lockUntil;
+      submitBtn.classList.toggle("loading", isLoading);
+      submitText.textContent = isLoading ? "驗證中…" : "查詢成績";
+    }
+
+    function startLockout(seconds) {
+      lockUntil = Date.now() + seconds * 1000;
+      const tick = () => {
+        const remain = Math.ceil((lockUntil - Date.now()) / 1000);
+        if (remain <= 0) {
+          clearInterval(lockTimer);
+          lockTimer = null;
+          failCount = 0;
+          submitBtn.disabled = false;
+          submitText.textContent = "查詢成績";
+          clearError();
+          return;
+        }
+        submitBtn.disabled = true;
+        submitText.textContent = `請稍候 (${remain}s)`;
+        showError(`輸入錯誤次數過多，請於 ${remain} 秒後再試。`);
+      };
+      tick();
+      lockTimer = setInterval(tick, 500);
+    }
+
+    async function decryptLocalRecord(seat, phone) {
+      const record = ENCRYPTED_RECORDS[seat];
+      if (!record) return null;
+
+      const enc = new TextEncoder();
+      const passphrase = `${CLASS_META.classCode}|${seat}|${phone}`;
+      const baseKey = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(passphrase),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+
+      const aesKey = await crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: b64ToBytes(record.s),
+          iterations: CLASS_META.pbkdf2Iterations,
+          hash: "SHA-256",
+        },
+        baseKey,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+
+      try {
+        const plainBuf = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: b64ToBytes(record.i) },
+          aesKey,
+          b64ToBytes(record.c)
+        );
+        return JSON.parse(new TextDecoder().decode(plainBuf));
+      } catch {
+        return null;
+      }
+    }
+
+    async function queryViaApi(seat, phone) {
+      if (location.protocol === "file:") return { supported: false };
+      try {
+        const res = await fetch("/api/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ seat, phone }),
+        });
+        if (res.status === 404 || res.status === 405) {
+          return { supported: false };
+        }
+        const payload = await res.json();
+        return { supported: true, ok: res.ok, status: res.status, payload };
+      } catch {
+        return { supported: false };
+      }
+    }
+
+    function formatScore(val) {
+      const num = Number(val);
+      return Number.isInteger(num) ? String(num) : num.toFixed(1);
+    }
+
+    function renderResult(data) {
+      const combined = Number(data.combined);
+      const english = Number(data.english);
+      const listening = Number(data.listening);
+
+      document.getElementById("resName").textContent = data.name;
+      document.getElementById("resSeat").textContent = `${data.seat} 號`;
+
+      const combinedEl = document.getElementById("resCombined");
+      combinedEl.textContent = formatScore(combined);
+      combinedEl.className = "hero-score-value";
+      if (combined >= 85) combinedEl.classList.add("is-excellent");
+      else if (combined < 60) combinedEl.classList.add("is-fail");
+
+      const tagEl = document.getElementById("resStatusTag");
+      if (combined >= 85) {
+        tagEl.textContent = "表現優異";
+        tagEl.className = "status-tag excellent";
+      } else if (combined >= 60) {
+        tagEl.textContent = "成績及格";
+        tagEl.className = "status-tag pass";
+      } else {
+        tagEl.textContent = "尚待加強";
+        tagEl.className = "status-tag need-care";
+      }
+
+      document.getElementById("resEnglish").textContent = formatScore(english);
+      document.getElementById("resListening").textContent = formatScore(listening);
+
+      const barEng = document.getElementById("barEnglish");
+      barEng.className = "progress-fill" + (english >= 85 ? " is-excellent" : english < 60 ? " is-fail" : "");
+      barEng.style.width = `${Math.max(0, Math.min(100, english))}%`;
+
+      const barLis = document.getElementById("barListening");
+      barLis.className = "progress-fill" + (listening >= 85 ? " is-excellent" : listening < 60 ? " is-fail" : "");
+      barLis.style.width = `${Math.max(0, Math.min(100, listening))}%`;
+
+      document.getElementById("avgEnglish").textContent = `全班平均 ${CLASS_META.averages.english.toFixed(1)} 分`;
+      document.getElementById("avgListening").textContent = `全班平均 ${CLASS_META.averages.listening.toFixed(1)} 分`;
+      document.getElementById("avgCombined").textContent = `${CLASS_META.averages.combined.toFixed(1)} 分`;
+
+      document.getElementById("resFormula").innerHTML =
+        `計算結果：<strong>${formatScore(english)} × 0.8 + ${formatScore(listening)} × 0.2 = ${formatScore(combined)}</strong> 分`;
+
+      queryView.style.display = "none";
+      resultView.style.display = "block";
+    }
+
+    queryForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (Date.now() < lockUntil) return;
+      clearError();
+
+      const seat = normalizeSeat(seatInput.value);
+      const phone = normalizePhone(phoneInput.value);
+
+      if (!seat) {
+        showError("請輸入正確的學生座號（數字）。");
+        seatInput.focus();
+        return;
+      }
+      if (phone.length < 7) {
+        showError("請輸入完整的家長聯絡電話。");
+        phoneInput.focus();
+        return;
+      }
+
+      setLoading(true);
+      try {
+        let student = null;
+
+        // 1. 優先嘗試後端 API（若以 server.py 執行）
+        const apiResult = await queryViaApi(seat, phone);
+        if (apiResult.supported) {
+          if (apiResult.ok && apiResult.payload && apiResult.payload.student) {
+            student = apiResult.payload.student;
+          } else if (apiResult.status === 429) {
+            showError(apiResult.payload?.error || "查詢過於頻繁，請稍後再試。");
+            return;
+          }
+        } else {
+          // 2. 靜態網頁模式：瀏覽器端 Web Crypto 解密
+          if (!hasWebCrypto) {
+            showError("目前瀏覽器環境不支援加密驗證，請透過 HTTPS 網址或本機伺服器開啟。");
+            return;
+          }
+          student = await decryptLocalRecord(seat, phone);
+        }
+
+        if (!student) {
+          failCount += 1;
+          if (failCount >= 5) {
+            startLockout(30);
+          } else {
+            showError("座號或家長聯絡電話不正確，請確認後再試。");
+          }
+          return;
+        }
+
+        failCount = 0;
+        renderResult(student);
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      resultView.style.display = "none";
+      queryView.style.display = "block";
+      seatInput.value = "";
+      phoneInput.value = "";
+      clearError();
+      seatInput.focus();
+    });
+  </script>
+</body>
+</html>
